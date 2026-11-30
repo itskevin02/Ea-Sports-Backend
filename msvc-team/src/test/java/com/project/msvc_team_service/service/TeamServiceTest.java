@@ -4,6 +4,7 @@ import com.project.msvc_team.dto.RegistrationDTO;
 import com.project.msvc_team.model.Team;
 import com.project.msvc_team.repository.TeamRepository;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
@@ -12,6 +13,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.server.ResponseStatusException;
@@ -33,6 +35,16 @@ public class TeamServiceTest {
 
     @InjectMocks
     private TeamService teamService;
+
+    @BeforeEach
+    void configurarUrl() {
+
+        ReflectionTestUtils.setField(
+                teamService,
+                "registrationUrl",
+                "http://127.0.0.1:8086"
+        );
+    }
 
     @Test
     void listarTeamsTest() {
@@ -125,7 +137,7 @@ public class TeamServiceTest {
                 .thenReturn(true);
 
         when(restTemplate.getForObject(
-                "http://localhost:8086/registrations",
+                "http://127.0.0.1:8086/registrations",
                 RegistrationDTO[].class
         )).thenReturn(new RegistrationDTO[0]);
 
@@ -147,7 +159,7 @@ public class TeamServiceTest {
                 .thenReturn(true);
 
         when(restTemplate.getForObject(
-                "http://localhost:8086/registrations",
+                "http://127.0.0.1:8086/registrations",
                 RegistrationDTO[].class
         )).thenReturn(new RegistrationDTO[]{inscripcion});
 
@@ -172,7 +184,7 @@ public class TeamServiceTest {
                 .thenReturn(true);
 
         when(restTemplate.getForObject(
-                "http://localhost:8086/registrations",
+                "http://127.0.0.1:8086/registrations",
                 RegistrationDTO[].class
         )).thenThrow(
                 new ResourceAccessException("Sin conexion")
@@ -221,7 +233,7 @@ public class TeamServiceTest {
                 .thenReturn(true);
 
         when(restTemplate.getForObject(
-                "http://localhost:8086/registrations",
+                "http://127.0.0.1:8086/registrations",
                 RegistrationDTO[].class
         )).thenReturn(null);
 
