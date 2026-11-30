@@ -5,6 +5,7 @@ import com.project.msvc_team.model.Team;
 import com.project.msvc_team.repository.TeamRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClientException;
@@ -27,6 +28,9 @@ public class TeamService {
 
     @Autowired
     private RestTemplate restTemplate;
+
+    @Value("${REGISTRATION_SERVICE_URL:http://localhost:8086}")
+    private String registrationUrl;
 
     public List<Team> listarTeams() {
 
@@ -73,7 +77,6 @@ public class TeamService {
 
         logger.info("Validando eliminacion del equipo: " + id);
 
-        // Comprobar que el equipo existe
         if (!teamRepository.existsById(id)) {
 
             throw new ResponseStatusException(
@@ -84,11 +87,10 @@ public class TeamService {
 
         RegistrationDTO[] inscripciones;
 
-        // Consultar las inscripciones del servidor
         try {
 
             inscripciones = restTemplate.getForObject(
-                    "http://localhost:8086/registrations",
+                    registrationUrl + "/registrations",
                     RegistrationDTO[].class
             );
 
@@ -105,7 +107,6 @@ public class TeamService {
             );
         }
 
-        // Evitar eliminar si no se pudo obtener la respuesta
         if (inscripciones == null) {
 
             throw new ResponseStatusException(
@@ -114,7 +115,6 @@ public class TeamService {
             );
         }
 
-        // Revisar si el equipo tiene inscripciones
         for (RegistrationDTO inscripcion : inscripciones) {
 
             if (inscripcion != null &&
@@ -127,7 +127,6 @@ public class TeamService {
             }
         }
 
-        // Eliminar solamente si no tiene inscripciones
         logger.info("Eliminando equipo con id: " + id);
 
         teamRepository.deleteById(id);

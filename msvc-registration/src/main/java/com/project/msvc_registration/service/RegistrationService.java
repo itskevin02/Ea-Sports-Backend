@@ -98,19 +98,18 @@ public class RegistrationService {
                 !team.getEstado().equalsIgnoreCase("ACTIVO")) {
 
             throw new RuntimeException(
-                    "El equipo no estÃ¡ activo"
+                    "El equipo no está activo"
             );
         }
 
-         if (tournament.getEstado() != null &&
-                 !tournament.getEstado().equalsIgnoreCase("ACTIVO") &&
-                 !tournament.getEstado().equalsIgnoreCase("Abierto")) {
+        if (tournament.getEstado() != null &&
+                !tournament.getEstado().equalsIgnoreCase("ACTIVO") &&
+                !tournament.getEstado().equalsIgnoreCase("Abierto")) {
 
-        throw new RuntimeException(
-                        "El torneo no estÃ¡ abierto para inscripciones"
-         );
-         }
-
+            throw new RuntimeException(
+                    "El torneo no está abierto para inscripciones"
+            );
+        }
 
         long inscritos =
                 registrationRepository.countByTorneoId(
@@ -121,7 +120,7 @@ public class RegistrationService {
                 inscritos >= tournament.getCantidadEquipos()) {
 
             throw new RuntimeException(
-                    "El torneo ya alcanzÃ³ el mÃ¡ximo de equipos"
+                    "El torneo ya alcanzó el máximo de equipos"
             );
         }
 
@@ -134,18 +133,18 @@ public class RegistrationService {
         if (existente != null) {
 
             throw new RuntimeException(
-                    "El equipo ya estÃ¡ inscrito en este torneo"
+                    "El equipo ya está inscrito en este torneo"
             );
         }
 
-        logger.info("Guardando inscripciÃ³n");
+        logger.info("Guardando inscripción");
 
         return registrationRepository.save(registration);
     }
 
     public Registration buscarPorId(Long id) {
 
-        logger.info("Buscando inscripciÃ³n con id: {}", id);
+        logger.info("Buscando inscripción con id: {}", id);
 
         return registrationRepository.findById(id).orElse(null);
     }
@@ -155,7 +154,7 @@ public class RegistrationService {
             Registration registration
     ) {
 
-        logger.info("Actualizando inscripciÃ³n con id: {}", id);
+        logger.info("Actualizando inscripción con id: {}", id);
 
         Registration registrationExistente =
                 registrationRepository.findById(id).orElse(null);
@@ -184,7 +183,7 @@ public class RegistrationService {
 
     public void eliminarRegistration(Long id) {
 
-        logger.info("Eliminando inscripciÃ³n con id: {}", id);
+        logger.info("Eliminando inscripción con id: {}", id);
 
         registrationRepository.deleteById(id);
     }
